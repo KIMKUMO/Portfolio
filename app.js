@@ -7,7 +7,14 @@
 
   try {
     const savedData = localStorage.getItem(storageKey);
-    if (savedData) window.PORTFOLIO_DATA = JSON.parse(savedData);
+    if (savedData) {
+      const saved = JSON.parse(savedData);
+      // Refresh only the resume when its published source changes; retain other local edits.
+      if (saved.resume?.revision !== window.DEFAULT_PORTFOLIO_DATA.resume.revision) {
+        saved.resume = JSON.parse(JSON.stringify(window.DEFAULT_PORTFOLIO_DATA.resume));
+      }
+      window.PORTFOLIO_DATA = saved;
+    }
   } catch (error) {
     console.warn("저장된 포트폴리오 데이터를 불러오지 못했습니다.", error);
   }
@@ -26,7 +33,8 @@
     phone: "전화",
     location: "지역",
     military: "병역",
-    university: "학력"
+    university: "학력",
+    birth: "생년월일"
   };
 
   const resumeStart = (meta) => {
@@ -36,16 +44,16 @@
 
   const resumeSkillIcons = new Map([
     ["unity엔진", [["assets/unity-logo.png", ""]]],
-    ["문서프로그램", [
+    ["문서작성", [
       ["assets/resume-excel.png", "Excel"],
       ["assets/resume-figma.png", "Figma"],
       ["assets/resume-powerpoint.png", "PowerPoint"]
     ]],
-    ["c++,c#", [
+    ["c#,c++", [
       ["assets/resume-cpp.png", "C++"],
       ["assets/resume-csharp.png", "C#"]
     ]],
-    ["aitool", [
+    ["aitools", [
       ["assets/resume-chatgpt.png", "ChatGPT"],
       ["assets/resume-claude.png", "Claude"],
       ["assets/resume-meshy.png", "Meshy"],
@@ -53,40 +61,16 @@
     ]]
   ]);
 
-  const previousResumeDescriptions = new Map([
-    ["문서 프로그램", "워드, ppt 등을 활용하여 기획 문서를 작성 및 활용하여 프로젝트를 진행, 완성 해본 경험이 존재합니다."],
-    ["C++, C#", "C++, C#를 이용한 코드에 기능적인 이해와 구현을 진행 할 수 있습니다.\nIF, For문 등을 활용한 코드에 해석을 진행 할 수 있습니다."],
-    ["JLPT N3", "일본어를 이용한 일생회화를 수행할 수 있습니다."],
-    ["GTQ 2급", "포토샵의 편집, 누끼, 레이어 등에 기본적인 지식을 숙지하고 있습니다."],
-    ["ITQ 엑셀, PPT, 한글", "엑셀 - 간단한 함수 사용, 문서 정리 등을 사용 할 수 있습니다.\nPPT - 발표 자료 정리 및 기획 문서 제작에 필요한 기능을 사용 할 수 있습니다."]
-  ]);
-
-  const resumeDescription = (title, description, groupKey) => {
-    const previousDescription = previousResumeDescriptions.get(title);
-    if (!previousDescription || description !== previousDescription) return description;
-
-    const defaultGroup = window.DEFAULT_PORTFOLIO_DATA.resume.groups.find((group) => group.key === groupKey);
-    return defaultGroup?.items.find((item) => item.title === title)?.description ?? description;
-  };
-
-  const resumeItem = (item, icons) => `
+  const resumeItem = (item) => `
     <h4>${escapeHTML(item.title)}</h4>
-    ${icons ? `<div class="resume-item-icons">${icons.map(([src, alt]) => `
-      <img class="resume-item-icon" src="${escapeHTML(src)}" width="36" height="36" alt="${escapeHTML(alt)}">
-    `).join("")}</div>` : ""}
-    ${item.meta && item.meta !== "숙련도 또는 사용 기간" ? `<p class="resume-meta">${escapeHTML(item.meta)}</p>` : ""}
+    ${item.meta ? `<p class="resume-meta">${escapeHTML(item.meta)}</p>` : ""}
     ${item.description ? `<p class="resume-item-description">${escapeHTML(item.description)}</p>` : ""}`;
 
   const resumeCertificate = (item) => {
     const metadata = String(item.meta ?? "").trim();
-    const [issuer, issuedDate = ""] = metadata.split(/\s+[-–—]\s+(?=\d{4}(?!\d))/, 2);
-
-    return `<h4>${escapeHTML(item.title)}</h4>
-    <dl class="resume-certificate">
-      <div><dt>발급기관</dt><dd>${escapeHTML(issuer || "—")}</dd></div>
-      <div><dt>발급일</dt><dd>${escapeHTML(issuedDate || "—")}</dd></div>
-      <div><dt>내용</dt><dd>${escapeHTML(resumeDescription(item.title, item.description, "certificate") || "—")}</dd></div>
-    </dl>`;
+    const parts = metadata.split(/\s+[-–—]\s+(?=\d{4}(?!\d))/, 2);
+    const date = parts.length > 1 ? parts[1] : metadata;
+    return `<h4>${escapeHTML(item.title)}</h4><time>${escapeHTML(date)}</time>`;
   };
 
   const projectTitle = (title) => title === "제로 게이트" ? "제로 게이트 : 헌터즈" : title;
@@ -166,9 +150,12 @@
     const isTimelineGroup = (group) => group.key === "career" || group.key === "education";
     const resumeTimeline = data.resume.groups.filter(isTimelineGroup)
       .flatMap((group) => group.items.map((item) => ({ item, label: group.label, start: resumeStart(item.meta) })))
-      .sort((a, b) => b.start - a.start);
-    const resumeSideGroups = data.resume.groups.filter((group) => !isTimelineGroup(group))
-      .sort((a, b) => Number(b.key === "skill") - Number(a.key === "skill"));
+      .sort((a, b) => a.start - b.start);
+    const resumeSkills = data.resume.groups.find((group) => group.key === "skill")?.items || [];
+    const resumeCertificates = data.resume.groups.find((group) => group.key === "certificate")?.items || [];
+    const resumeTraining = data.resume.groups.find((group) => group.key === "training")?.items || [];
+    const resumeProjects = data.resume.projects || window.DEFAULT_PORTFOLIO_DATA.resume.projects;
+
 
   root.innerHTML = `
     <main id="main">
@@ -222,54 +209,56 @@
         </div>
       </section>
 
-      <section id="resume" class="section-shell section-block" aria-labelledby="resume-title">
-        <header class="resume-overview">
-          <div class="resume-identity">
-            <img class="resume-avatar" src="assets/KakaoTalk_20260911_125731636.jpg" width="72" height="72" alt="">
-            <div>
-              <p class="resume-kicker">이력서</p>
-              <h2 id="resume-title">${escapeHTML(data.resume.name)}</h2>
-              <p class="resume-role">${escapeHTML(data.resume.role)}</p>
-            </div>
-          </div>
+      <section id="resume" class="section-shell resume-sheet" aria-labelledby="resume-title">
+        <aside class="resume-sidebar" aria-label="프로필과 학력·경력">
+          <header class="resume-profile">
+            <img class="resume-avatar" src="assets/KakaoTalk_20260911_125731636.jpg" width="160" height="200" alt="김재원 증명사진">
+            <p class="resume-kicker">${escapeHTML(data.resume.role)}</p>
+            <h2 id="resume-title">${escapeHTML(data.resume.name)}</h2>
+            <p class="resume-tagline">${escapeHTML(data.resume.tagline || data.resume.intro)}</p>
+          </header>
           <dl class="resume-contacts">
-            ${Object.entries(data.resume.contacts).map(([key, value]) => `
-              <div><dt>${escapeHTML(contactLabels[key] || key.toUpperCase())}</dt><dd>${escapeHTML(value)}</dd></div>`).join("")}
+            ${Object.entries(data.resume.contacts).filter(([,value]) => value).map(([key, value]) => {
+              const href = key === "email" ? `mailto:${value}` : key === "phone" ? `tel:${value.replace(/[^+0-9]/g, "")}` : "";
+              return `<div><dt>${escapeHTML(contactLabels[key] || key)}</dt><dd>${href ? `<a href="${escapeHTML(href)}">${escapeHTML(value)}</a>` : escapeHTML(value)}</dd></div>`;
+            }).join("")}
           </dl>
-        </header>
-        <div class="resume-columns">
           <section class="resume-history" aria-labelledby="resume-history-title">
-            <h3 id="resume-history-title">경력과 교육</h3>
-            ${resumeTimeline.length ? `<ol class="resume-timeline">
-              ${resumeTimeline.map(({ item, label, start }) => `
-                <li>
-                  <span class="resume-year">${start ? Math.floor(start / 100) : ""}</span>
-                  <div>
-                    <p class="resume-kind">${escapeHTML(label)}</p>
-                    ${resumeItem(item)}
-                  </div>
-                </li>`).join("")}
-            </ol>` : '<p class="resume-empty">아직 등록된 경력이나 교육이 없습니다.</p>'}
+            <h3 id="resume-history-title">학력 · 경력</h3>
+            <ol class="resume-timeline">
+              ${resumeTimeline.map(({item,label}) => `<li><p class="resume-kind">${escapeHTML(label)}</p>${resumeItem(item)}</li>`).join("")}
+            </ol>
           </section>
-          ${resumeSideGroups.length ? `<aside class="resume-side glow-card" aria-label="기술과 자격증">
-            ${resumeSideGroups.map((group) => `
-              <section class="resume-group${group.key === "skill" ? " resume-skill-group" : ""}">
-                <h3>${escapeHTML(group.label)}</h3>
-                ${group.items.length ? `<ul class="resume-items">
-                  ${group.items.map((item) => {
-                    if (group.key === "certificate") return `<li>${resumeCertificate(item)}</li>`;
-                    if (group.key !== "skill") return `<li>${resumeItem(item)}</li>`;
-                    const title = item.title === "오피스 ( 문서작업 )" ? "문서 프로그램" : item.title;
-                    const description = resumeDescription(title, item.description, group.key);
-                    const skillKey = String(title ?? "").replace(/\s+/g, "").toLowerCase();
-                    const meta = skillKey === "unity엔진" && item.meta === "2년" ? "" : item.meta;
-                    const skill = { ...item, title, description, meta };
-                    const icons = resumeSkillIcons.get(skillKey);
-                    return `<li${icons ? ' class="resume-item-with-icon"' : ""}>${resumeItem(skill, icons)}</li>`;
-                  }).join("")}
-                </ul>` : '<p class="resume-empty">아직 등록된 항목이 없습니다.</p>'}
-              </section>`).join("")}
-          </aside>` : ""}
+          ${resumeTraining.length ? `<details class="resume-training"><summary>교육 이력</summary><ul>${resumeTraining.map((item) => `<li>${resumeItem(item)}</li>`).join("")}</ul></details>` : ""}
+        </aside>
+        <div class="resume-main">
+          <section class="resume-projects" aria-labelledby="resume-projects-title">
+            <h3 id="resume-projects-title">프로젝트</h3>
+            <ol class="resume-project-list">
+              ${resumeProjects.map((item) => `<li class="resume-project${item.image ? " resume-project-illustrated" : ""}">
+                <div class="resume-project-copy">
+                  <h4>${escapeHTML(item.title)}</h4>
+                  <p class="resume-project-meta"><span>${escapeHTML(item.role)}</span><time>${escapeHTML(item.meta)}</time></p>
+                  <ul class="resume-project-tasks">${String(item.description || "").split("\n").filter(Boolean).map((task) => `<li>${escapeHTML(task)}</li>`).join("")}</ul>
+                </div>
+                ${item.image ? `<figure class="resume-project-art"><img class="resume-project-image" src="${escapeHTML(item.image)}" alt="${escapeHTML(item.game)} 게임 이미지" loading="lazy">${item.logo ? `<img class="resume-project-logo" src="${escapeHTML(item.logo)}" alt="${escapeHTML(item.game)}" loading="lazy">` : ""}</figure>` : ""}
+              </li>`).join("")}
+            </ol>
+          </section>
+          <section class="resume-skills" aria-labelledby="resume-skills-title">
+            <h3 id="resume-skills-title">보유 기술</h3>
+            <ul class="resume-skill-grid">
+              ${resumeSkills.map((item) => {
+                const key = String(item.title).replace(/\s+/g, "").toLowerCase();
+                const icons = resumeSkillIcons.get(key) || [];
+                return `<li><div class="resume-skill-heading"><h4>${escapeHTML(item.title)}</h4><div class="resume-item-icons" aria-hidden="true">${icons.map(([src]) => `<img class="resume-item-icon" src="${escapeHTML(src)}" alt="" width="28" height="28" loading="lazy">`).join("")}</div></div><p class="resume-item-description">${escapeHTML(item.description)}</p></li>`;
+              }).join("")}
+            </ul>
+          </section>
+          <section class="resume-certificates" aria-labelledby="resume-certificates-title">
+            <h3 id="resume-certificates-title">자격증</h3>
+            <ul class="resume-certificate-list">${resumeCertificates.map((item) => `<li>${resumeCertificate(item)}</li>`).join("")}</ul>
+          </section>
         </div>
       </section>
 

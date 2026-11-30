@@ -46,10 +46,26 @@ window.PORTFOLIO_DATA = {
       "email": "ky74123@gmail.com",
       "phone": "010-5462-3378",
       "location": "의정부시, 경기도",
-      "military": "군필, 육군 병장 만기전역 (2020.11 ~ 2022.05)",
-      "university" : "서정대학교 게임영상콘텐츠과"
+      "military": "군필, 육군 병장 만기전역 (2020.11 ~ 2022.05)"
     },
     "groups": [
+      {
+        "key": "education",
+        "label": "학력",
+        "eyebrow": "EDUCATION",
+        "items": [
+          {
+            "title": "의정부 고등학교",
+            "meta": "2016.03 ~ 2019.02",
+            "description": "졸업"
+          },
+          {
+            "title": "서정대학교",
+            "meta": "2019.03 ~ 2025.02",
+            "description": "게임 영상 콘텐츠과 · 졸업"
+          }
+        ]
+      },
       {
         "key": "career",
         "label": "경력",
@@ -78,7 +94,7 @@ window.PORTFOLIO_DATA = {
         ]
       },
       {
-        "key": "education",
+        "key": "training",
         "label": "교육",
         "eyebrow": "EDUCATION",
         "items": [
@@ -100,53 +116,110 @@ window.PORTFOLIO_DATA = {
         ]
       },
       {
+        "key": "skill",
+        "label": "보유 기술",
+        "eyebrow": "SKILLS",
+        "items": [
+          {
+            "title": "문서 작성",
+            "meta": "",
+            "description": "문서를 활용한 프로젝트 진행, 함수를 활용한 데이터 관리"
+          },
+          {
+            "title": "Unity 엔진",
+            "meta": "",
+            "description": "2D·3D 게임 구성, 제작 및 빌드 경험\nUI 목업 작성 및 활용\n하이라키·인스펙터 파악 가능"
+          },
+          {
+            "title": "C#, C++",
+            "meta": "",
+            "description": "코드 흐름 이해, 알고리즘 파악"
+          },
+          {
+            "title": "AI Tools",
+            "meta": "",
+            "description": "MCP 연결을 활용한 리소스 및 게임 개발"
+          }
+        ]
+      },
+      {
         "key": "certificate",
         "label": "자격증",
         "eyebrow": "CERTIFICATES",
         "items": [
           {
             "title": "JLPT N3",
-            "meta": "국제교류기금, 일본국제교육지원협회 - 2025.08",
+            "meta": "국제교류기금, 일본국제교육지원협회 - 2025.08.12",
             "description": "간단한 일상회화를 진행 할 수 있습니다."
           },
           {
             "title": "GTQ 2급",
-            "meta": "한국생산성본부 - 2024.08",
+            "meta": "한국생산성본부 - 2024.06.14",
             "description": "포토샵에 대한 기본적인 지식을 인지하고 있으며 간단한 작업을 진행 할 수 있습니다."
           },
           {
-            "title": "ITQ 엑셀, PPT, 한글",
-            "meta": "한국생산성본부 - 2024.08",
+            "title": "ITQ 엑셀",
+            "meta": "한국생산성본부 - 2024.06.13",
             "description": "엑셀 - 함수 사용, 데이터 정리 등의 업무를 진행 할 수 있습니다."
+          },
+          {
+            "title": "운전면허 1종보통",
+            "meta": "2020.10.31",
+            "description": ""
           }
         ]
+      }
+    ],
+    "revision": "figma-page1-20261130",
+    "tagline": "꾸준히 나아가는 거북이 기획자",
+    "projects": [
+      {
+        "title": "3D 액션 로그라이크 게임 개발",
+        "game": "제로게이트",
+        "meta": "2026.10 ~ 2026.11",
+        "role": "팀원 · 5명",
+        "description": "전투 및 레벨 디자인, 캐릭터 기획\n게임 개발 및 구현, PV 제작",
+        "image": "assets/zerogate-hero-poster.webp",
+        "logo": "assets/zerogate-logo.webp"
       },
       {
-        "key": "skill",
-        "label": "기술",
-        "eyebrow": "SKILLS",
-        "items": [
-          {
-            "title": "Unity엔진",
-            "meta": "",
-            "description": "유니티 엔진을 이용해 2D, 3D 게임을 개발해본 경험이 존재합니다.\n하이라키, 인스펙터 등의 유니티 엔진을 활용하는 기본 정보들을 숙지하고 있습니다."
-          },
-          {
-            "title": "문서 프로그램",
-            "meta": "숙련도 또는 사용 기간",
-            "description": "다양한 작업 환경에서 프로그램을 사용한 문서 작성, 데이터 정리 등이 가능하고 이를 프로젝트에서 활용한 경험이 있습니다."
-          },
-          {
-            "title": "C++, C#",
-            "meta": "숙련도 또는 사용 기간",
-            "description": "C++, C#을 활용하여 기초적인 게임 개발에 필요한 스크립트를 작성할 수 있습니다.\n코드를 읽어보며 해당 코드의 알고리즘과 구조를 파악할 수 있습니다."
-          },
-          {
-            "title": "AI Tool",
-            "meta": "숙련도 또는 사용 기간",
-            "description": "프로젝트를 진행할 때 AI를 활용해서  바이브 코딩, 음악 파일 생성, 리소스 제작, 애니메이션 스프라이트 시트 제작 등의 업무를 수행 해본 경험이 있습니다."
-          }
-        ]
+        "title": "뱀서라이크 게임 개발",
+        "game": "컴스톡",
+        "meta": "2026.07 ~ 2026.09",
+        "role": "팀원 · 5명",
+        "description": "전투 기획, 콘텐츠 세부 기획\n데모 개발, 리소스 제작",
+        "image": "assets/comstock-gameplay.png",
+        "logo": "assets/comstock-logo.png"
+      },
+      {
+        "title": "클리커 게임 개발",
+        "game": "마인스톡",
+        "meta": "2026.06 ~ 2026.07",
+        "role": "팀원 · 3명",
+        "description": "컨셉 기획\n게임 개발 및 구현",
+        "image": "assets/minestock-gameplay.png",
+        "logo": "assets/minestock-logo.png"
+      },
+      {
+        "title": "보드게임 콘 참여",
+        "game": "이미테이션 게임",
+        "meta": "2024.04 ~ 2024.07",
+        "role": "팀장 · 5명",
+        "description": "콘텐츠 및 밸런스 기획, QA\n실물 구현 제작, 홍보, 운영",
+        "image": "assets/imitation-game-gameplay.png",
+        "logo": "assets/imitation-game-logo.png"
+      },
+      {
+        "title": "보드게임 페스타 참여",
+        "meta": "2023.10 ~ 2023.11",
+        "role": "팀원 · 2명",
+        "description": "콘텐츠 및 밸런스 기획\n홍보, 운영"
+      },
+      {
+        "title": "경기도 공유학교 게임 개발팀",
+        "meta": "2017.04 ~ 2017.10",
+        "role": "팀원 → 팀장 · 9명",
+        "description": "게임 개발 및 구현\n팀 총괄"
       }
     ]
   },
@@ -204,7 +277,10 @@ window.PORTFOLIO_DATA = {
         "keyExperience": "보드게임 콘에 팀장으로 대학부스에 참여하여 진행해봤던 프로젝트입니다.",
         "details": {
           "overview": "보드게임 콘 대학 부스 참가를 목표로 기획부터 제작, 현장 운영까지 직접 진행한 프로젝트입니다.",
-          "tasks": ["콘셉트, 시나리오, 밸런스, 콘텐츠, 시스템", "게임 개발 및 실물 제작, 현장객 응대"],
+          "tasks": [
+            "콘셉트, 시나리오, 밸런스, 콘텐츠, 시스템",
+            "게임 개발 및 실물 제작, 현장객 응대"
+          ],
           "result": "기획, 개발, QA, CS 등 전반적인 게임 개발 업무를 경험",
           "lesson": "단순히 개발을 진행하는 것이 아닌 QA 진행 및 보드게임 콘 대학부스에 참여하여 행사장에서 응대하고 실시간 피드백을 받으며 개선하는 경험을 가지며 게임은 기획, 개발에서 끝나는 것이 아닌 보수, 운영까지 이어진다는 걸 직접 경험한 기회었습니다."
         }
@@ -219,7 +295,11 @@ window.PORTFOLIO_DATA = {
         "keyExperience": "보드게임 페스타에 대학부스로 참여하여 진행해봤던 프로젝트입니다.",
         "details": {
           "overview": "협업 과정에서 다양한 의견과 갈등을 경험했습니다. 그러면서 팀 프로젝트에서 소통하는 법에 대해 생각하게 되었습니다.",
-          "tasks": ["팀 회의를 통한 아이디어 구체화", "소통에 대한 불화", "프로젝트에 임하는 자세 등의 회고"],
+          "tasks": [
+            "팀 회의를 통한 아이디어 구체화",
+            "소통에 대한 불화",
+            "프로젝트에 임하는 자세 등의 회고"
+          ],
           "result": "서로의 의견을 양보하지 않고 주장하기만 하며 소통을 닫아버리고 프로젝트가 실패하는 경험을 하게되었습니다.",
           "lesson": "회고를 통해 '왜 프로젝트가 실패하게 되었는가, 내 잘못은 무엇인가'에 대해 생각하며 제가 팀 프로젝트에서 가져야 할 소통에 자세는 무엇일지 배웠습니다."
         }
@@ -234,7 +314,12 @@ window.PORTFOLIO_DATA = {
         "keyExperience": "학생 자치 프로젝트 '몽실학교'에서 팀장을 맡아 게임을 개발했던 첫 팀 프로젝트입니다.",
         "details": {
           "overview": "학생들이 직접 진행하는 프로젝트에 게임 개발팀 '프로그래밍 L'팀의 팀원으로 합류하게 되었지만 팀장의 사회적응 이슈로 인해 급하게 프로젝트를 이탈하게 되었고 제가 그 자리를 대신하게 었습니다",
-          "tasks": ["프로젝트 일정과 역할 재정비", "팀원 간 의견 조율과 진행 상황 관리", "게임 기획 및 개발 과정 참여", "팀원들의 기초 지식 교육"],
+          "tasks": [
+            "프로젝트 일정과 역할 재정비",
+            "팀원 간 의견 조율과 진행 상황 관리",
+            "게임 기획 및 개발 과정 참여",
+            "팀원들의 기초 지식 교육"
+          ],
           "result": "프로젝트가 중단되지 않도록 제가 팀장이 되어 팀을 다시 정비하고 게임을 개발하여 완주에 성공했습니다.",
           "lesson": "예상치 못한 문제에 대한 대처 방식, 임기응변과 프로젝트에서 팀장이 어떤 업무를 해야하는지, 팀원을 통솔하는 법을 배웠습니다."
         }
@@ -275,9 +360,41 @@ window.PORTFOLIO_DATA = {
         "description": "발견한 구조와 개선 아이디어를 짧게 소개해 주세요.",
         "image": "",
         "link": ""
+      },
+      {
+        "badge": "SYSTEM",
+        "tone": "violet",
+        "title": "협업 프로젝트",
+        "role": "콘텐츠 기획",
+        "description": "팀과 함께 아이디어를 구체화하고 결과물을 완성한 경험입니다.",
+        "keyExperience": "역할을 나누고 일정을 조율하며 프로젝트를 완주했습니다.",
+        "details": {
+          "overview": "팀 기반 기획 프로젝트",
+          "tasks": [
+            "요구사항 정리",
+            "콘텐츠 구조 설계"
+          ],
+          "result": "협업 프로세스 개선",
+          "lesson": "명확한 소통의 중요성을 배웠습니다."
+        }
+      },
+      {
+        "badge": "LIVE",
+        "tone": "pink",
+        "title": "서비스 개선",
+        "role": "라이브서비스",
+        "description": "사용자 피드백을 분석해 서비스 경험을 개선한 프로젝트입니다.",
+        "keyExperience": "데이터와 의견을 바탕으로 개선안을 제안했습니다.",
+        "details": {
+          "overview": "사용자 경험 개선 프로젝트",
+          "tasks": [
+            "피드백 분석",
+            "개선안 문서화"
+          ],
+          "result": "사용성 향상",
+          "lesson": "작은 개선의 누적이 큰 변화를 만듭니다."
+        }
       }
-      ,{ "badge": "SYSTEM", "tone": "violet", "title": "협업 프로젝트", "role": "콘텐츠 기획", "description": "팀과 함께 아이디어를 구체화하고 결과물을 완성한 경험입니다.", "keyExperience": "역할을 나누고 일정을 조율하며 프로젝트를 완주했습니다.", "details": { "overview": "팀 기반 기획 프로젝트", "tasks": ["요구사항 정리", "콘텐츠 구조 설계"], "result": "협업 프로세스 개선", "lesson": "명확한 소통의 중요성을 배웠습니다." } },
-      { "badge": "LIVE", "tone": "pink", "title": "서비스 개선", "role": "라이브서비스", "description": "사용자 피드백을 분석해 서비스 경험을 개선한 프로젝트입니다.", "keyExperience": "데이터와 의견을 바탕으로 개선안을 제안했습니다.", "details": { "overview": "사용자 경험 개선 프로젝트", "tasks": ["피드백 분석", "개선안 문서화"], "result": "사용성 향상", "lesson": "작은 개선의 누적이 큰 변화를 만듭니다." } }
     ]
   },
   "hobbies": {
@@ -288,12 +405,36 @@ window.PORTFOLIO_DATA = {
         "title": "좋아하는 게임",
         "description": "제가 많이 즐겨왔던 게임들 입니다.",
         "details": [
-          { "image": "assets/LOL.png", "title": "리그 오브 레전드", "description": "플레이 타임 : 2500 시간" },
-          { "image": "assets/Limbus.png", "title": "림버스 컴퍼니", "description": "플레이 타임 : 1500 시간" },
-          { "image": "assets/LostArk.png", "title": "로스트 아크", "description": "플레이 타임 : 1300 시간" },
-          { "image": "assets/EternalReturn.png", "title": "이터널 리턴", "description": "플레이 타임 : 700 시간" },
-          { "image": "assets/MHWD.png", "title": "몬스터헌터:월드", "description": "플레이 타임 : 530 시간" },
-          { "image": "assets/Slaythespire.png", "title": "슬레이 더 스파이어", "description": "플레이 타임 : 440 시간" }
+          {
+            "image": "assets/LOL.png",
+            "title": "리그 오브 레전드",
+            "description": "플레이 타임 : 2500 시간"
+          },
+          {
+            "image": "assets/Limbus.png",
+            "title": "림버스 컴퍼니",
+            "description": "플레이 타임 : 1500 시간"
+          },
+          {
+            "image": "assets/LostArk.png",
+            "title": "로스트 아크",
+            "description": "플레이 타임 : 1300 시간"
+          },
+          {
+            "image": "assets/EternalReturn.png",
+            "title": "이터널 리턴",
+            "description": "플레이 타임 : 700 시간"
+          },
+          {
+            "image": "assets/MHWD.png",
+            "title": "몬스터헌터:월드",
+            "description": "플레이 타임 : 530 시간"
+          },
+          {
+            "image": "assets/Slaythespire.png",
+            "title": "슬레이 더 스파이어",
+            "description": "플레이 타임 : 440 시간"
+          }
         ]
       },
       {
@@ -301,9 +442,21 @@ window.PORTFOLIO_DATA = {
         "title": "나만의 회복법",
         "description": "저는 이런 방식을 통해 스트레스를 이겨냅니다.",
         "details": [
-          { "image": "assets/bowling.png", "title": "볼링", "description": "" },
-          { "image": "assets/baseball.png", "title": "야구", "description": "" },
-          { "image": "assets/movie.png", "title": "영화", "description": "" }
+          {
+            "image": "assets/bowling.png",
+            "title": "볼링",
+            "description": ""
+          },
+          {
+            "image": "assets/baseball.png",
+            "title": "야구",
+            "description": ""
+          },
+          {
+            "image": "assets/movie.png",
+            "title": "영화",
+            "description": ""
+          }
         ]
       }
     ],
