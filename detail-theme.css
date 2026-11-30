@@ -70,15 +70,15 @@ a.portfolio-card:hover, .hobby-feature:hover { border-color: var(--blue); }
 #resume .resume-project::before { position: absolute; top: 7px; left: -25px; width: 9px; height: 9px; border-radius: 50%; background: #2e6b5d; content: ''; }
 #resume .resume-project + .resume-project::before { top: 27px; }
 #resume .resume-project:last-child { padding-bottom: 0; }
-#resume .resume-project-illustrated { display: grid; grid-template-columns: minmax(0, 1fr) 150px; align-items: center; gap: 16px; }
+#resume .resume-project-illustrated { display: grid; grid-template-columns: minmax(0, 1fr) 220px; align-items: center; gap: 16px; }
 #resume .resume-project-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 7px 0 10px; font-size: 14px; line-height: 1.6; }
 #resume .resume-project-meta span { color: #2e6b5d; font-weight: 600; }
 #resume .resume-project-meta time { font-variant-numeric: tabular-nums; }
 #resume .resume-project-tasks { margin: 0; padding-left: 17px; color: var(--resume-muted); font-size: 16px; line-height: 1.7; }
-#resume .resume-project-art { position: relative; width: 150px; height: 124px; margin: 0; overflow: hidden; border-radius: 5px; background: #eff5f2; }
-#resume .resume-project-image { width: 100%; height: 100%; object-fit: cover; }
-#resume .resume-project-art::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.7)); content: ''; }
-#resume .resume-project-logo { position: absolute; z-index: 1; bottom: 8px; left: 8px; width: calc(100% - 16px); height: 38px; object-fit: contain; }
+#resume .resume-project-art { position: relative; width: 220px; height: 140px; margin: 0; overflow: visible; background: #fff; }
+#resume .resume-project-image { width: 100%; height: 100%; object-fit: contain; -webkit-mask-image: radial-gradient(ellipse at center, #000 43%, transparent 73%); mask-image: radial-gradient(ellipse at center, #000 43%, transparent 73%); }
+#resume .resume-project-art::after { content: none; }
+#resume .resume-project-logo { position: absolute; z-index: 1; bottom: 0; left: 8px; width: 120px; height: 32px; object-fit: contain; }
 #resume .resume-skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
 #resume .resume-skill-grid > li { min-width: 0; padding: 18px; border: 1px solid #d5e4dd; border-radius: 5px; background: #eff5f2; }
 #resume .resume-skill-heading { display: flex; min-height: 64px; flex-direction: column; align-items: start; gap: 10px; }
@@ -91,7 +91,7 @@ a.portfolio-card:hover, .hobby-feature:hover { border-color: var(--blue); }
   #resume .resume-sidebar { padding: 32px 22px; }
   #resume .resume-main { padding: 32px 24px; }
   #resume .resume-project-illustrated { grid-template-columns: minmax(0, 1fr); }
-  #resume .resume-project-art { width: 100%; height: 150px; }
+  #resume .resume-project-art { width: min(100%, 360px); height: 190px; }
   #resume .resume-skill-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
@@ -101,7 +101,7 @@ a.portfolio-card:hover, .hobby-feature:hover { border-color: var(--blue); }
   #resume .resume-contacts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #resume .resume-contacts > div:last-child { grid-column: 1 / -1; }
   #resume .resume-project-illustrated { grid-template-columns: minmax(0, 1fr); }
-  #resume .resume-project-art { height: 180px; }
+  #resume .resume-project-art { height: 190px; }
   #resume h3 { font-size: 24px; }
 }
 @media (max-width: 480px) {

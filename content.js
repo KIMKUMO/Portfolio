@@ -170,7 +170,7 @@ window.PORTFOLIO_DATA = {
         ]
       }
     ],
-    "revision": "figma-page1-20261130",
+    "revision": "figma-page1-images-20261130",
     "tagline": "꾸준히 나아가는 거북이 기획자",
     "projects": [
       {
@@ -179,7 +179,7 @@ window.PORTFOLIO_DATA = {
         "meta": "2026.10 ~ 2026.11",
         "role": "팀원 · 5명",
         "description": "전투 및 레벨 디자인, 캐릭터 기획\n게임 개발 및 구현, PV 제작",
-        "image": "assets/zerogate-hero-poster.webp",
+        "image": "assets/resume-zerogate-illustration.webp",
         "logo": "assets/zerogate-logo.webp"
       },
       {
@@ -188,7 +188,7 @@ window.PORTFOLIO_DATA = {
         "meta": "2026.07 ~ 2026.09",
         "role": "팀원 · 5명",
         "description": "전투 기획, 콘텐츠 세부 기획\n데모 개발, 리소스 제작",
-        "image": "assets/comstock-gameplay.png",
+        "image": "assets/resume-comstock-illustration.webp",
         "logo": "assets/comstock-logo.png"
       },
       {
@@ -197,7 +197,7 @@ window.PORTFOLIO_DATA = {
         "meta": "2026.06 ~ 2026.07",
         "role": "팀원 · 3명",
         "description": "컨셉 기획\n게임 개발 및 구현",
-        "image": "assets/minestock-gameplay.png",
+        "image": "assets/resume-minestock-illustration.webp",
         "logo": "assets/minestock-logo.png"
       },
       {
@@ -206,7 +206,7 @@ window.PORTFOLIO_DATA = {
         "meta": "2024.04 ~ 2024.07",
         "role": "팀장 · 5명",
         "description": "콘텐츠 및 밸런스 기획, QA\n실물 구현 제작, 홍보, 운영",
-        "image": "assets/imitation-game-gameplay.png",
+        "image": "assets/resume-imitation-illustration.webp",
         "logo": "assets/imitation-game-logo.png"
       },
       {
