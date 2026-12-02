@@ -155,6 +155,7 @@
     const resumeCertificates = data.resume.groups.find((group) => group.key === "certificate")?.items || [];
     const resumeTraining = data.resume.groups.find((group) => group.key === "training")?.items || [];
     const resumeProjects = data.resume.projects || window.DEFAULT_PORTFOLIO_DATA.resume.projects;
+    const letter = window.COVER_LETTER_DATA;
 
 
   root.innerHTML = `
@@ -167,9 +168,9 @@
         <nav aria-label="주요 메뉴">
           <a href="page.html?section=main">메인</a>
           <a href="page.html?section=resume">이력서</a>
+          <a href="page.html?section=cover-letter">자기소개서</a>
           <a href="page.html?section=experience">프로젝트 경험</a>
           <a href="page.html?section=portfolio">포트폴리오</a>
-          <a href="page.html?section=hobby">취미</a>
         </nav>
         <a class="header-cta" href="#portfolio">작업 보기</a>
       </header>
@@ -262,6 +263,26 @@
         </div>
       </section>
 
+
+      <section id="cover-letter" class="section-shell cover-letter-sheet" aria-labelledby="cover-letter-title">
+        <aside class="letter-sidebar">
+          <p class="letter-name">${escapeHTML(letter.name)}</p>
+          <p class="letter-role">${escapeHTML(letter.role)}</p>
+          <h1 id="cover-letter-title">자기소개서</h1>
+          <nav class="letter-toc" aria-label="자기소개서 목차">
+            ${letter.chapters.map((chapter, index) => `<button type="button" data-letter-chapter="${index}" aria-pressed="${index === 0}" aria-controls="letter-panel-${index}"><span aria-hidden="true">${pad(index)}</span><span>${escapeHTML(chapter.title)}</span></button>`).join("")}
+          </nav>
+        </aside>
+        <div class="letter-main" aria-live="polite">
+          ${letter.chapters.map((chapter, index) => `<article class="letter-panel" id="letter-panel-${index}" aria-labelledby="letter-heading-${index}"${index ? " hidden" : ""}>
+            <p class="letter-kicker">자기소개서</p>
+            <header class="letter-heading"><h2 id="letter-heading-${index}">${escapeHTML(chapter.title)}</h2><span aria-hidden="true">${pad(index)}</span></header>
+            <div class="letter-prose">${chapter.paragraphs.map(paragraph => `<p>${escapeHTML(paragraph)}</p>`).join("")}</div>
+            <footer class="letter-footer"><span>${escapeHTML(letter.name)} · ${escapeHTML(letter.role)}</span><span>${pad(index)} / ${String(letter.chapters.length).padStart(2, "0")}</span></footer>
+          </article>`).join("")}
+        </div>
+      </section>
+
       <section id="experience" class="section-shell section-block" aria-labelledby="experience-title">
         <header class="section-header">
           <div><p class="eyebrow">02 · PROJECT EXPERIENCE</p><h2 id="experience-title">프로젝트 경험</h2></div>
@@ -280,19 +301,6 @@
         <div class="portfolio-grid">${data.portfolio.items.map(portfolioCard).join("")}</div>
       </section>
 
-      <section id="hobby" class="section-shell section-block" aria-labelledby="hobby-title">
-        <header class="section-header">
-          <div><p class="eyebrow">04 · OFF THE CLOCK</p><h2 id="hobby-title">취미</h2></div>
-          <p>${escapeHTML(data.hobbies.intro)}</p>
-        </header>
-        <div class="hobby-grid">
-          ${data.hobbies.items.map((item, index) => `
-            <button type="button" class="hobby-feature glow-card" data-hobby-index="${index}" aria-haspopup="dialog" aria-label="${escapeHTML(item.title)} 상세 정보 보기">
-              <span class="hobby-number">${pad(index)}</span>
-              <div><p class="mini-label">${escapeHTML(item.label)}</p><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p></div>
-            </button>`).join("")}
-        </div>
-      </section>
 
       <footer class="site-footer section-shell">
         <div><p class="eyebrow">${escapeHTML(data.footer.eyebrow)}</p><h2>${escapeHTML(data.footer.titleLines[0])}<br><span>${escapeHTML(data.footer.titleLines[1])}</span></h2></div>
@@ -302,7 +310,6 @@
         </address>
         <p class="copyright">${escapeHTML(data.site.copyright)}</p>
       </footer>
-      <div class="hobby-modal" data-hobby-modal hidden></div>
     </main>`;
 
   document.querySelectorAll("[data-hero-slide]").forEach((element) => {
@@ -313,12 +320,6 @@
   document.querySelectorAll("[data-portfolio-image]").forEach((element) => {
     const item = data.portfolio.items[Number(element.dataset.portfolioImage)];
 
-  root.addEventListener("click", (event) => {
-    const close = event.target.closest("[data-quick-close]");
-    if (close) { const modal = close.closest(".hobby-modal"); if (modal) { modal.hidden = true; modal.innerHTML = ""; } return; }
-    const hobbyButton=event.target.closest("[data-hobby-index]");
-    if(hobbyButton){const item=window.PORTFOLIO_DATA.hobbies.items[Number(hobbyButton.dataset.hobbyIndex)];const modal=root.querySelector("[data-hobby-modal]");if(item&&modal){modal.innerHTML=`<div class="hobby-modal-backdrop" data-quick-close></div><article class="hobby-modal-dialog" role="dialog"><button class="hobby-modal-close" data-quick-close>×</button><h3>${escapeHTML(item.title)}</h3><div class="hobby-detail-grid">${(item.details||[]).map((d,i)=>`<article class="hobby-detail-slot">${d.image?`<img src="${escapeHTML(d.image)}" alt="">`:""}<div class="hobby-detail-copy"><span>${pad(i)}</span><h4>${escapeHTML(d.title)}</h4><p>${escapeHTML(d.description)}</p></div></article>`).join("")}</div></article>`;modal.hidden=false;modal.classList.add("open");}}
-  });  
     if (item && item.image) element.style.backgroundImage = `linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,.58)),url("${item.image}")`;
   });
 
@@ -328,9 +329,17 @@
   window.renderPortfolio = renderPortfolio;
   renderPortfolio();
 
-  let lastHobbyTrigger = null;
-  const closeHobbyModal = (restoreFocus = true) => { const modal = root.querySelector("[data-hobby-modal]"); if (!modal || modal.hidden) return; modal.classList.remove("open"); document.body.classList.remove("hobby-modal-is-open"); window.setTimeout(() => { modal.hidden = true; modal.innerHTML = ""; if (restoreFocus && lastHobbyTrigger && lastHobbyTrigger.isConnected) lastHobbyTrigger.focus(); }, 180); };
-  const openHobbyModal = (index, trigger) => { const item = window.PORTFOLIO_DATA.hobbies.items[index]; const modal = root.querySelector("[data-hobby-modal]"); if (!item || !modal) return; lastHobbyTrigger = trigger; const details = Array.isArray(item.details) ? item.details : []; modal.innerHTML = `<div class="hobby-modal-backdrop" data-hobby-close></div><article class="hobby-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="hobby-modal-title"><button type="button" class="hobby-modal-close" data-hobby-close aria-label="팝업 닫기">×</button><p class="mini-label">${escapeHTML(item.label)}</p><h3 id="hobby-modal-title">${escapeHTML(item.title)}</h3><p class="hobby-modal-intro">${escapeHTML(item.description)}</p><div class="hobby-detail-grid">${details.map((detail, i) => `<article class="hobby-detail-slot">${detail.image ? `<img src="${escapeHTML(detail.image)}" alt="">` : `<div class="hobby-detail-placeholder">PHOTO ${pad(i)}</div>`}<div class="hobby-detail-copy"><span>${pad(i)}</span><h4>${escapeHTML(detail.title || `자리 ${pad(i)} 제목`)}</h4><p>${escapeHTML(detail.description || "")}</p></div></article>`).join("")}</div></article>`; modal.hidden = false; document.body.classList.add("hobby-modal-is-open"); window.requestAnimationFrame(() => { modal.classList.add("open"); modal.querySelector(".hobby-modal-close").focus(); }); };
-  root.addEventListener("click", (event) => { const trigger = event.target.closest("[data-hobby-index]"); if (trigger) { openHobbyModal(Number(trigger.dataset.hobbyIndex), trigger); return; } if (event.target.closest("[data-hobby-close]")) closeHobbyModal(); });
-  document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeHobbyModal(); });
+  root.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-letter-chapter]");
+    if (!button) return;
+    const selected = Number(button.dataset.letterChapter);
+    root.querySelectorAll("[data-letter-chapter]").forEach((item) => {
+      item.setAttribute("aria-pressed", String(Number(item.dataset.letterChapter) === selected));
+    });
+    root.querySelectorAll(".letter-panel").forEach((panel, index) => {
+      panel.hidden = index !== selected;
+    });
+  });
+
 })();
+
