@@ -327,7 +327,7 @@ window.PORTFOLIO_DATA = {
     ]
   },
   "portfolio": {
-    "revision": "2026-12-04-furry-up-combat-6",
+    "revision": "2026-12-04-dnf-classic-dungeon-v2",
     "intro": "완성한 기획서와 분석 자료를 시각적으로 소개합니다.",
     "items": [
       {
@@ -371,8 +371,8 @@ window.PORTFOLIO_DATA = {
         "tone": "violet",
         "title": "던전 개선 제안서",
         "description": "'던전 앤 파이터 클래식'의 불타는 그락카락 던전의 배치와 테마에 대한 개선 제안서입니다.",
-        "image": "assets/dnf-classic-dungeon-proposal-cover.png",
-        "pdf": "assets/dnf-classic-dungeon-proposal.pdf",
+        "image": "assets/dnf-classic-dungeon-proposal-cover.png?v=2",
+        "pdf": "assets/dnf-classic-dungeon-proposal.pdf?v=2",
         "link": ""
       },
       {
