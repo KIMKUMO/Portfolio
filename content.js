@@ -327,7 +327,7 @@ window.PORTFOLIO_DATA = {
     ]
   },
   "portfolio": {
-    "revision": "2026-12-04-make-drama-1",
+    "revision": "2026-12-04-seo-geumbi-2",
     "intro": "완성한 기획서와 분석 자료를 시각적으로 소개합니다.",
     "items": [
       {
@@ -340,11 +340,12 @@ window.PORTFOLIO_DATA = {
         "link": ""
       },
       {
-        "type": "콘텐츠 분석",
+        "type": "캐릭터 기획서",
         "tone": "violet",
-        "title": "포트폴리오 제목",
-        "description": "분석 대상과 인사이트를 짧게 소개해 주세요.",
-        "image": "",
+        "title": "3D 액션 로그라이크 캐릭터 기획서",
+        "description": "'제로게이트' 프로젝트에서 기획한 캐릭터 '서금비'의 기획서 입니다.",
+        "image": "assets/seo-geumbi-character-cover.png",
+        "pdf": "assets/seo-geumbi-character-design.pdf",
         "link": ""
       },
       {
