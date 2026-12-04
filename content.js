@@ -327,7 +327,7 @@ window.PORTFOLIO_DATA = {
     ]
   },
   "portfolio": {
-    "revision": "2026-12-04-arcade-dungeon-3",
+    "revision": "2026-12-04-comstock-combat-4",
     "intro": "완성한 기획서와 분석 자료를 시각적으로 소개합니다.",
     "items": [
       {
@@ -358,11 +358,12 @@ window.PORTFOLIO_DATA = {
         "link": ""
       },
       {
-        "type": "역기획서",
+        "type": "전투 기획",
         "tone": "violet",
-        "title": "포트폴리오 제목",
-        "description": "발견한 구조와 개선 아이디어를 짧게 소개해 주세요.",
-        "image": "",
+        "title": "뱀서라이크 전투 기획서",
+        "description": "'컴스톡' 프로젝트에서 기획한 플레이어 전투 기획 문서 입니다.",
+        "image": "assets/comstock-combat-design-cover.png",
+        "pdf": "assets/comstock-combat-design.pdf",
         "link": ""
       },
       {
