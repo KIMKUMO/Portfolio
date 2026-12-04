@@ -327,7 +327,7 @@ window.PORTFOLIO_DATA = {
     ]
   },
   "portfolio": {
-    "revision": "2026-12-04-seo-geumbi-2",
+    "revision": "2026-12-04-arcade-dungeon-3",
     "intro": "완성한 기획서와 분석 자료를 시각적으로 소개합니다.",
     "items": [
       {
@@ -351,9 +351,10 @@ window.PORTFOLIO_DATA = {
       {
         "type": "레벨 디자인",
         "tone": "violet",
-        "title": "포트폴리오 제목",
-        "description": "플레이 흐름과 설계 목표를 짧게 소개해 주세요.",
-        "image": "",
+        "title": "던전 테마 및 레벨 디자인 기획서",
+        "description": "'제로 게이트' 프로젝트에서 기획한 던전의 테마와 등장 적과 보스의 레벨 디자인 문서입니다.",
+        "image": "assets/arcade-dungeon-level-design-cover.png",
+        "pdf": "assets/arcade-dungeon-level-design.pdf",
         "link": ""
       },
       {
