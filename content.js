@@ -327,7 +327,7 @@ window.PORTFOLIO_DATA = {
     ]
   },
   "portfolio": {
-    "revision": "2026-12-04-comstock-combat-4",
+    "revision": "2026-12-04-dnf-classic-dungeon-5",
     "intro": "완성한 기획서와 분석 자료를 시각적으로 소개합니다.",
     "items": [
       {
@@ -367,21 +367,13 @@ window.PORTFOLIO_DATA = {
         "link": ""
       },
       {
-        "badge": "SYSTEM",
+        "type": "제안서",
         "tone": "violet",
-        "title": "협업 프로젝트",
-        "role": "콘텐츠 기획",
-        "description": "팀과 함께 아이디어를 구체화하고 결과물을 완성한 경험입니다.",
-        "keyExperience": "역할을 나누고 일정을 조율하며 프로젝트를 완주했습니다.",
-        "details": {
-          "overview": "팀 기반 기획 프로젝트",
-          "tasks": [
-            "요구사항 정리",
-            "콘텐츠 구조 설계"
-          ],
-          "result": "협업 프로세스 개선",
-          "lesson": "명확한 소통의 중요성을 배웠습니다."
-        }
+        "title": "던전 개선 제안서",
+        "description": "'던전 앤 파이터 클래식'의 불타는 그락카락 던전의 배치와 테마에 대한 개선 제안서입니다.",
+        "image": "assets/dnf-classic-dungeon-proposal-cover.png",
+        "pdf": "assets/dnf-classic-dungeon-proposal.pdf",
+        "link": ""
       },
       {
         "badge": "LIVE",
