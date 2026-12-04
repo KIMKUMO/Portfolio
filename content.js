@@ -327,7 +327,7 @@ window.PORTFOLIO_DATA = {
     ]
   },
   "portfolio": {
-    "revision": "2026-12-04-dnf-classic-dungeon-5",
+    "revision": "2026-12-04-furry-up-combat-6",
     "intro": "완성한 기획서와 분석 자료를 시각적으로 소개합니다.",
     "items": [
       {
@@ -376,21 +376,13 @@ window.PORTFOLIO_DATA = {
         "link": ""
       },
       {
-        "badge": "LIVE",
-        "tone": "pink",
-        "title": "서비스 개선",
-        "role": "라이브서비스",
-        "description": "사용자 피드백을 분석해 서비스 경험을 개선한 프로젝트입니다.",
-        "keyExperience": "데이터와 의견을 바탕으로 개선안을 제안했습니다.",
-        "details": {
-          "overview": "사용자 경험 개선 프로젝트",
-          "tasks": [
-            "피드백 분석",
-            "개선안 문서화"
-          ],
-          "result": "사용성 향상",
-          "lesson": "작은 개선의 누적이 큰 변화를 만듭니다."
-        }
+        "type": "전투 기획서",
+        "tone": "violet",
+        "title": "오토배틀러 전투 기획서",
+        "description": "'퍼리업' 오토배틀러 게임 제작 프로젝트에서 기획한 턴 전투 기획서 입니다.",
+        "image": "assets/furry-up-combat-design-cover.png",
+        "pdf": "assets/furry-up-combat-design.pdf",
+        "link": ""
       }
     ]
   },
