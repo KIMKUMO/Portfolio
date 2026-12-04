@@ -327,14 +327,16 @@ window.PORTFOLIO_DATA = {
     ]
   },
   "portfolio": {
+    "revision": "2026-12-04-make-drama-1",
     "intro": "완성한 기획서와 분석 자료를 시각적으로 소개합니다.",
     "items": [
       {
-        "type": "시스템 기획서",
+        "type": "제안서",
         "tone": "violet",
-        "title": "포트폴리오 제목",
-        "description": "기획 의도와 핵심 설계를 짧게 소개해 주세요.",
-        "image": "",
+        "title": "메이크 드라마 호감도 제안서",
+        "description": "'메이크 드라마'의 호감도 시스템의 업데이트 (이벤트, BM) 제안서 입니다.",
+        "image": "assets/make-drama-affinity-cover.png",
+        "pdf": "assets/make-drama-affinity-proposal.pdf",
         "link": ""
       },
       {

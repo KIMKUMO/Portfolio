@@ -13,6 +13,9 @@
       if (saved.resume?.revision !== window.DEFAULT_PORTFOLIO_DATA.resume.revision) {
         saved.resume = JSON.parse(JSON.stringify(window.DEFAULT_PORTFOLIO_DATA.resume));
       }
+      if (saved.portfolio?.revision !== window.DEFAULT_PORTFOLIO_DATA.portfolio.revision) {
+        saved.portfolio = JSON.parse(JSON.stringify(window.DEFAULT_PORTFOLIO_DATA.portfolio));
+      }
       window.PORTFOLIO_DATA = saved;
     }
   } catch (error) {
@@ -119,19 +122,22 @@
   };
 
   const portfolioCard = (item, index) => {
-    const tag = item.link ? "a" : "article";
-    const link = item.link ? ` href="${escapeHTML(item.link)}" target="_blank" rel="noopener"` : "";
+    const target = item.pdf || item.link;
+    const tag = target ? "a" : "article";
+    const link = item.pdf
+      ? ` href="${escapeHTML(item.pdf)}" data-portfolio-pdf="${index}" aria-haspopup="dialog" aria-controls="portfolio-pdf-dialog"`
+      : item.link ? ` href="${escapeHTML(item.link)}" target="_blank" rel="noopener"` : "";
     const imageClass = item.image ? " has-image" : "";
     return `
       <${tag} class="portfolio-card glow-card"${link}>
         <div class="portfolio-visual${imageClass}" data-portfolio-image="${index}" aria-hidden="true">
-          <span>${pad(index)}</span><i></i><i></i><i></i>
+          ${item.image ? `<img src="${escapeHTML(item.image)}" alt="" loading="lazy" decoding="async">` : `<span>${pad(index)}</span><i></i><i></i><i></i>`}
         </div>
         <div class="portfolio-info">
           <span class="status-badge ${escapeHTML(item.tone || "violet")}">${escapeHTML(item.type)}</span>
           <h3>${escapeHTML(item.title)}</h3>
           <p>${escapeHTML(item.description)}</p>
-          <span class="view-link">${item.link ? "VIEW CASE" : "LINK READY"}<b aria-hidden="true">↗</b></span>
+          <span class="view-link">${item.pdf ? "PDF 보기" : item.link ? "VIEW CASE" : "LINK READY"}<b aria-hidden="true">${item.pdf ? "＋" : "↗"}</b></span>
         </div>
       </${tag}>`;
   };
@@ -192,7 +198,7 @@
           <p class="hero-copy">${escapeHTML(data.hero.description)}</p>
           <div class="hero-actions">
             <a class="button primary" href="#story">소개 읽기 <b aria-hidden="true">↘</b></a>
-            
+
           </div>
         </div>
         <a class="scroll-cue" href="#story" aria-label="소개로 스크롤"><span>SCROLL</span><i aria-hidden="true"></i></a>
@@ -317,17 +323,53 @@
     element.style.backgroundImage = `url("${slide.image}")`;
   });
 
-  document.querySelectorAll("[data-portfolio-image]").forEach((element) => {
-    const item = data.portfolio.items[Number(element.dataset.portfolioImage)];
-
-    if (item && item.image) element.style.backgroundImage = `linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,.58)),url("${item.image}")`;
-  });
-
   };
 
   window.PORTFOLIO_STORAGE_KEY = storageKey;
   window.renderPortfolio = renderPortfolio;
   renderPortfolio();
+
+  const pdfDialog = document.createElement("dialog");
+  pdfDialog.id = "portfolio-pdf-dialog";
+  pdfDialog.className = "portfolio-pdf-dialog";
+  pdfDialog.setAttribute("aria-labelledby", "portfolio-pdf-title");
+  pdfDialog.innerHTML = `
+    <div class="portfolio-pdf-shell">
+      <header class="portfolio-pdf-header">
+        <h2 id="portfolio-pdf-title"></h2>
+        <button class="portfolio-pdf-close" type="button" aria-label="PDF 팝업 닫기" autofocus>×</button>
+      </header>
+      <p class="portfolio-pdf-help">PDF가 표시되지 않으면 <a target="_blank" rel="noopener">새 창에서 PDF 열기 ↗</a></p>
+      <iframe class="portfolio-pdf-frame" title="제안서 PDF"></iframe>
+    </div>`;
+  document.body.appendChild(pdfDialog);
+  let pdfTrigger;
+  pdfDialog.querySelector("button").addEventListener("click", () => pdfDialog.close());
+  pdfDialog.addEventListener("click", (event) => {
+    if (event.target !== pdfDialog) return;
+    const bounds = pdfDialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) pdfDialog.close();
+  });
+  pdfDialog.addEventListener("close", () => {
+    document.body.classList.remove("portfolio-pdf-is-open");
+    pdfDialog.querySelector("iframe").removeAttribute("src");
+    pdfTrigger?.focus();
+  });
+  root.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-portfolio-pdf]");
+    if (!trigger || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const item = window.PORTFOLIO_DATA.portfolio.items[Number(trigger.dataset.portfolioPdf)];
+    if (!item?.pdf || typeof pdfDialog.showModal !== "function") return;
+    event.preventDefault();
+    pdfTrigger = trigger;
+    pdfDialog.querySelector("h2").textContent = item.title;
+    pdfDialog.querySelector("a").href = item.pdf;
+    const frame = pdfDialog.querySelector("iframe");
+    frame.title = `${item.title} PDF`;
+    frame.src = `${item.pdf}#view=FitH`;
+    pdfDialog.showModal();
+    document.body.classList.add("portfolio-pdf-is-open");
+  });
 
   root.addEventListener("click", (event) => {
     const button = event.target.closest("[data-letter-chapter]");

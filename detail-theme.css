@@ -141,6 +141,23 @@ a.portfolio-card:hover, .hobby-feature:hover { border-color: var(--blue); }
 .portfolio-visual > span { color: var(--cobalt); font-size: clamp(34px, 4.2vw, 58px); text-shadow: none; }
 .portfolio-visual.has-image::before { display: none; }
 .portfolio-visual.has-image > span { color: var(--paper); }
+.portfolio-visual.has-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.portfolio-pdf-is-open { overflow: hidden; }
+.portfolio-pdf-dialog { width: min(1200px, calc(100% - 40px)); max-width: none; height: min(900px, calc(100dvh - 40px)); max-height: calc(100dvh - 40px); margin: auto; padding: 0; overflow: hidden; border: 1px solid var(--hairline); border-radius: 20px; background: var(--paper); color: var(--navy); box-shadow: var(--elevation); }
+.portfolio-pdf-dialog::backdrop { background: rgba(11, 53, 88, .55); backdrop-filter: blur(5px); }
+.portfolio-pdf-shell { display: flex; height: 100%; min-height: 0; flex-direction: column; }
+.portfolio-pdf-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; }
+.portfolio-pdf-header h2 { font-size: clamp(18px, 2.5vw, 26px); line-height: 1.4; letter-spacing: -.035em; }
+.portfolio-pdf-close { flex: 0 0 44px; width: 44px; height: 44px; padding: 0; border: 1px solid var(--hairline); border-radius: 50%; background: var(--paper); color: var(--navy); font-size: 28px; line-height: 1; cursor: pointer; }
+.portfolio-pdf-close:hover { border-color: var(--blue); background: var(--badge); }
+.portfolio-pdf-help { margin: 0; padding: 0 20px 14px; font-size: 13px; line-height: 1.6; }
+.portfolio-pdf-help a { display: inline-block; color: var(--cobalt); text-underline-offset: 3px; }
+.portfolio-pdf-frame { display: block; flex: 1; width: 100%; min-height: 0; border: 0; background: var(--pebble); }
+@media (max-width: 620px) {
+  .portfolio-pdf-dialog { width: calc(100% - 16px); height: calc(100dvh - 16px); max-height: calc(100dvh - 16px); border-radius: 12px; }
+  .portfolio-pdf-header { padding: 12px; gap: 8px; }
+  .portfolio-pdf-help { padding: 0 12px 12px; }
+}
 .portfolio-info { padding: clamp(16px, 2.5vw, 26px); }
 .portfolio-info h3 { margin-top: 12px; font-size: clamp(20px, 2.15vw, 27px); }
 .view-link { margin-top: 18px; padding-top: 12px; color: var(--cobalt); }
